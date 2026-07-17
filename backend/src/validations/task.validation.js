@@ -11,7 +11,7 @@ const createTaskSchema = Joi.object({
     });
 
 const updateTaskSchema = Joi.object({
-    title: Joi.string().min(3).max(100),
+    title: Joi.string().min(1).max(100),
     completed: Joi.boolean()
     }).min(1); 
 
