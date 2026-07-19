@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import { PEROEITY } from '../config/constants';
 
 const taskSchema = new mongoose.Schema(
     {
@@ -11,6 +12,12 @@ const taskSchema = new mongoose.Schema(
         type: Boolean,
         default: false,
         },
+        category: { type: String, default: 'General' },
+        perority: {
+            type: String,
+            enum:Object.values(PEROEITY),
+            default: PEROEITY.MEDIUM
+        }
     },
     {
         timestamps: true,

@@ -1,13 +1,16 @@
-    import { useState, useEffect } from 'react';
-    import axios from 'axios';
+import { useState, useEffect } from 'react';
+import axios from 'axios';
+import { PEROEITY } from '../config/constant';
 
-    const API_URL = 'http://localhost:5001/api/tasks';
+const API_URL = 'http://localhost:5001/api/tasks';
 
-    const TaskPage = () => {
+const TaskPage = () => {
     const [tasks, setTasks] = useState([]);
     const [newTaskTitle, setNewTaskTitle] = useState('');
     const [editingTaskId, setEditingTaskId] = useState(null);
     const [editTaskTitle, setEditTaskTitle] = useState('');
+    const [category, setCategory] = useState('General');
+    const [peroity , setPeroity] = useState(PEROEITY.MEDIUM);
 
     useEffect(() => {
         fetchTasks();
@@ -26,7 +29,8 @@
         e.preventDefault();
         if (!newTaskTitle) return;
         try {
-        const response = await axios.post(API_URL, { title: newTaskTitle });
+        // Sending category along with the title
+        const response = await axios.post(API_URL, { title: newTaskTitle, category });
         setTasks([...tasks, response.data]);
         setNewTaskTitle('');
         } catch (error) {
@@ -75,7 +79,24 @@
         <div className="max-w-xl mx-auto my-10 p-8 font-sans bg-gray-50 text-gray-800 rounded-lg shadow-md">
         <h1 className="text-3xl font-bold text-center mb-6 text-gray-800">Task Manager</h1>
         
+        {/* Form with Category Selector */}
         <form onSubmit={addTask} className="flex mb-8">
+            <select 
+            value={category} 
+            onChange={(e) => setCategory(e.target.value)}
+            className="p-3 border border-gray-300 rounded mr-3 bg-white"
+            >
+            <option value="General">General</option>
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Urgent">Urgent</option>
+            </select>
+
+            <select name="" id="">
+
+
+            </select>
+            
             <input 
             type="text" 
             placeholder="Add a new task..." 
@@ -100,12 +121,18 @@
                     autoFocus
                 />
                 ) : (
-                <span 
+                <div className="flex-grow flex items-center">
+                    {/* Category Badge */}
+                    <span className="text-[10px] font-bold px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full mr-2 uppercase">
+                    {task.category || 'General'}
+                    </span>
+                    <span 
                     onClick={() => toggleComplete(task._id, task.completed)} 
-                    className={`flex-grow cursor-pointer ${task.completed ? 'line-through text-gray-400' : 'text-gray-800'}`}
-                >
+                    className={`cursor-pointer ${task.completed ? 'line-through text-gray-400' : 'text-gray-800'}`}
+                    >
                     {task.title}
-                </span>
+                    </span>
+                </div>
                 )}
 
                 {editingTaskId === task._id ? (
@@ -126,4 +153,4 @@
     );
     };
 
-    export default TaskPage;
+export default TaskPage;

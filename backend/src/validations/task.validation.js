@@ -7,12 +7,15 @@ const createTaskSchema = Joi.object({
         'string.min': 'Title should have a minimum length of 3',
         'any.required': 'Title is a required field'
     }),
-    completed: Joi.boolean()
+    completed: Joi.boolean(),
+    category: Joi.string().required(),
+    perority: Joi.string()
     });
 
 const updateTaskSchema = Joi.object({
     title: Joi.string().min(1).max(100),
-    completed: Joi.boolean()
+    completed: Joi.boolean(),
+    category: Joi.string().optional()
     }).min(1); 
 
 export { createTaskSchema, updateTaskSchema };

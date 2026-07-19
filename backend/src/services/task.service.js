@@ -1,11 +1,24 @@
 import Task from '../models/task.model.js';
+import { PEROEITY_MAP } from '../config/constants.js';
 
 const createTask = async (taskData) => {
     return await Task.create(taskData);
     };
 
 const getAllTasks = async () => {
-    return await Task.find().sort({ createdAt: -1 });
+    const Task = await Task.find();
+
+    return Task.sort((a,b)=>{
+        const priortyDiff = PEROEITY_MAP[a.perority] - PEROEITY_MAP[b.perority];
+        if(priortyDiff!==0)
+        {
+            return priortyDiff;
+        }
+    return new date(a.createdAt) - new date(createdAt);
+
+    })
+    
+    
     };
 
 const updateTaskById = async (taskId, updateData) => {
